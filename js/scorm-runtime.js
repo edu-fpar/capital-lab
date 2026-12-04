@@ -55,8 +55,10 @@
     const p = n => String(n).padStart(2, '0');
     return `${String(h).padStart(4, '0')}:${p(m)}:${p(sec)}`;
   }
+  /* pas de note tant que l'élève n'a répondu à aucune question ni terminé : sinon la plateforme afficherait 0 dès l'ouverture */
   function score(total) {
     if (!E.score || !total) return;
+    if (!done && !Object.keys(data.a).length) return;
     const ok = Object.values(data.a).reduce((s, x) => s + (x ? 1 : 0), 0), pct = Math.round(ok * 100 / total);
     set(K.min, 0); set(K.max, 100); set(K.raw, pct);
     if (v2004) set('cmi.score.scaled', (pct / 100).toFixed(2));
